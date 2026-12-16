@@ -1,0 +1,1 @@
+export const buttonClass = "px-3 py-1 rounded-md bg-blue-500 text-white hover:bg-blue-700 cursor-pointer whitespace-nowrap";

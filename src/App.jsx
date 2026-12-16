@@ -1,0 +1,124 @@
+import Header from "./components/Header.jsx"
+import DogCard from "./components/DogCard.jsx"
+import Footer from "./components/Footer.jsx"
+import DogForm from "./components/DogForm.jsx"
+import Clock from "./components/Clock.jsx"
+import BreedPicker from "./components/BreedPicker.jsx"
+import { buttonClass } from './styles.js'
+
+import { useState } from "react"
+import { useEffect } from "react"
+
+const initialDogs = [
+  { id: 1, breed: "Borzoi", image: "https://images.dog.ceo/breeds/borzoi/n02090622_7069.jpg" },
+  { id: 2, breed: "Border Collie", image: "https://images.dog.ceo/breeds/collie-border/n02106166_1452.jpg" },
+  { id: 3, breed: "Italian Greyhound", image: "https://images.dog.ceo/breeds/greyhound-italian/n02091032_774.jpg" },
+  { id: 4, breed: "Tibetan Mastiff", image: "https://images.dog.ceo/breeds/mastiff-tibetan/n02108551_155.jpg" },
+  { id: 5, breed: "English Setter", image: "https://images.dog.ceo/breeds/setter-english/n02100735_2375.jpg" },
+  { id: 6, breed: "Corgi", image: "https://images.dog.ceo/breeds/corgi-cardigan/n02113186_741.jpg" },
+]
+
+
+function App() {
+  const [dogs, setDogs] = useState(() => {
+    const saved = localStorage.getItem("dogs")
+    return saved ? JSON.parse(saved) : initialDogs
+  })
+
+  const [showClock, setShowClock] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  async function addRandomDog() {
+    setLoading(true)
+    setError(null)
+    try {
+      const response = await fetch('https://dog.ceo/api/breeds/image/random')
+
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status}`)
+      }
+      const data = await response.json()
+      console.log(data)
+      let newDog = {
+        breed: data.message.split("/")[4],
+        id: Date.now(),
+        image: data.message
+      }
+      addDog(newDog)
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setLoading(false)
+    }
+
+  }
+
+
+  function addDog(newDog) {
+    setDogs([...dogs, newDog])
+  }
+  function removeDog(id) {
+    setDogs(dogs.filter(dog => dog.id !== id))
+  }
+
+  function toggleFavourite(id) {
+    setDogs(dogs.map(dog => dog.id === id ? { ...dog, isFavourite: !dog.isFavourite } : dog))
+  }
+
+  const favouriteCount = dogs.filter(dog => dog.isFavourite).length
+
+  useEffect(() => {
+    document.title = `Dogs ${favouriteCount}★`
+  }, [favouriteCount])
+
+  useEffect(() => {
+    localStorage.setItem("dogs", JSON.stringify(dogs))
+  }, [dogs])
+
+
+
+
+  return (
+    <div className=" min-h-screen max-w-5xl mx-auto px-4">
+      <Header
+        title="Dogs!"
+        favCount={favouriteCount} >
+
+        <div>
+          {showClock && <Clock />}
+          <button className={buttonClass} onClick={() => setShowClock(!showClock)}>
+            {showClock ? "Hide" : "Show"}
+          </button>
+        </div>
+
+      </Header>
+
+
+      <div className="flex flex-wrap justify-around items-center p-6">
+
+        <DogForm onAddDog={addDog} />
+
+        <button className={buttonClass} onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</button>
+        {error && <p>{error}</p>}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" >
+        {dogs.map(dog => (
+          <DogCard
+            key={dog.id}
+            breed={dog.breed}
+            image={dog.image}
+            isFavourite={dog.isFavourite}
+            onToggleFavourite={() => toggleFavourite(dog.id)}
+            onRemoveDog={() => removeDog(dog.id)}
+          />
+        ))}
+      </div>
+      <BreedPicker />
+      <Footer />
+    </div>
+  )
+}
+
+export default App
