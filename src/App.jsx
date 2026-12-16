@@ -4,7 +4,8 @@ import Footer from "./components/Footer.jsx"
 import DogForm from "./components/DogForm.jsx"
 import Clock from "./components/Clock.jsx"
 import BreedPicker from "./components/BreedPicker.jsx"
-import { buttonClass } from './styles.js'
+import Button from "./components/Button.jsx"
+
 
 import { useState } from "react"
 import { useEffect } from "react"
@@ -87,9 +88,9 @@ function App() {
 
         <div>
           {showClock && <Clock />}
-          <button className={buttonClass} onClick={() => setShowClock(!showClock)}>
+          <Button onClick={() => setShowClock(!showClock)}>
             {showClock ? "Hide" : "Show"}
-          </button>
+          </Button>
         </div>
 
       </Header>
@@ -99,7 +100,7 @@ function App() {
 
         <DogForm onAddDog={addDog} />
 
-        <button className={buttonClass} onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</button>
+        <Button onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</Button>
         {error && <p>{error}</p>}
       </div>
 

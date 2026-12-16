@@ -1,5 +1,7 @@
 import { useState } from "react"
-import { buttonClass } from '../styles'
+import Button from "./Button.jsx"
+import Input from "./Input.jsx"
+
 
 function DogForm({ onAddDog }) {
   const [breed, setBreed] = useState("")
@@ -13,21 +15,19 @@ function DogForm({ onAddDog }) {
   }
   return (
     <form className="flex flex-col gap-3 w-full max-w-sm p-4 " onSubmit={handleSubmit}>
-      <input
-        className="border border-gray-300 bg-white rounded-md px-3"
+      <Input
         type="text"
         value={breed}
         placeholder="Breed"
         onChange={(e) => setBreed(e.target.value)} />
 
-      <input
-        className="border border-gray-300 bg-white rounded-md px-3"
+      <Input
         type="url"
         value={image}
         placeholder="Image URL"
         onChange={(e) => setImage(e.target.value)} />
 
-      <button className={buttonClass} type="submit">Add Dog</button>
+      <Button type="submit">Add Dog</Button>
     </form>
   )
 }

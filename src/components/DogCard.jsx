@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { buttonClass } from '../styles'
+import Button from "./Button.jsx"
 
 
 
@@ -13,21 +13,21 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
       <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />
 
       <div className="flex flex-wrap justify-between gap-2 items-center mt-4">
-        <button className={buttonClass} onClick={() => setLikes(likes + 1)}>
+        <Button onClick={() => setLikes(likes + 1)}>
           ❤️ {likes}
-        </button>
-        <button className={buttonClass} onClick={onToggleFavourite}>
+        </Button>
+        <Button onClick={onToggleFavourite}>
           {isFavourite ? "★ Favourited" : "☆ Favourite"}
-        </button>
-        <button className={buttonClass} onClick={() => {
+        </Button>
+        <Button onClick={() => {
           setLikes(0)
           if (isFavourite) onToggleFavourite()
         }}>
           Reset
-        </button>
-        <button className="border border-red-700 bg-white text-red-700 hover:bg-red-100 px-3 py-1 rounded-md cursor-pointer whitespace-nowrap w-full transition-colors" onClick={onRemoveDog}>
+        </Button>
+        <Button variant="danger" className="w-full" onClick={onRemoveDog}>
           Delete dog
-        </button>
+        </Button>
       </div>
     </div >
   )
