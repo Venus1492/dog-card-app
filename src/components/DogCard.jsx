@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Button from "./Button.jsx"
-
+import Card from "./Card.jsx"
 
 
 function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) {
@@ -8,7 +8,7 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
 
 
   return (
-    <div className={`bg-white border-2 p-4 rounded-xl shadow-md ${isFavourite ? "border-yellow-400" : "border-gray-200"}`}>
+    <Card className={` ${isFavourite ? "border-yellow-400" : "border-gray-200"}`}>
       < h2 className="text-xl font-bold text-gray-800 text-center mb-3"> {breed}</h2 >
       <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />
 
@@ -29,7 +29,7 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
           Delete dog
         </Button>
       </div>
-    </div >
+    </Card >
   )
 }
 
