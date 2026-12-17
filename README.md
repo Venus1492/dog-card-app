@@ -1,16 +1,39 @@
-# React + Vite
+# Top Dogs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A dog gallery built with React to practise components, hooks and data fetching.
 
-Currently, two official plugins are available:
+**Live demo:** (add link after deploying)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add your own dog or a random one
+- Like, favourite and delete dogs
+- Preview a dog by breed
+- Dogs are saved in the browser (localStorage)
+- Show or hide a live clock
+- Responsive layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- Tailwind CSS
+- [Dog CEO API](https://dog.ceo/dog-api/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+## What I learned
+
+- Building reusable components to keep the UI tidy
+- Styling with Tailwind, using variants and sizes
+- Using `useState` to hold data that updates the screen
+- Using `useEffect` to sync the tab title, localStorage and clock timer.
+- Passing data and functions down with props
+- Lifting state up to share it between components
+- Handling loading and error states
+- Controlled inputs, where state sets the value and `onChange` updates it

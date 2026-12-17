@@ -25,10 +25,10 @@ function App() {
     const saved = localStorage.getItem("dogs")
     return saved ? JSON.parse(saved) : initialDogs
   })
-
   const [showClock, setShowClock] = useState(true)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+
 
   async function addRandomDog() {
     setLoading(true)
@@ -54,15 +54,12 @@ function App() {
     }
 
   }
-
-
   function addDog(newDog) {
     setDogs([...dogs, newDog])
   }
   function removeDog(id) {
     setDogs(dogs.filter(dog => dog.id !== id))
   }
-
   function toggleFavourite(id) {
     setDogs(dogs.map(dog => dog.id === id ? { ...dog, isFavourite: !dog.isFavourite } : dog))
   }
