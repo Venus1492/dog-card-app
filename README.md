@@ -2,7 +2,8 @@
 
 A dog gallery built with React to practise components, hooks and data fetching.
 
-**Live demo:** (add link after deploying)
+**Live demo:** 
+[Top Dogs](https://venus1492.github.io/dog-card-app/)
 
 ## Features
 
