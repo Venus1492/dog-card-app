@@ -19,7 +19,7 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
         <Button onClick={onToggleFavourite}>
           {isFavourite ? "★ Favourited" : "☆ Favourite"}
         </Button>
-        <Button onClick={() => {
+        <Button variant="neutral" onClick={() => {
           setLikes(0)
           if (isFavourite) onToggleFavourite()
         }}>
