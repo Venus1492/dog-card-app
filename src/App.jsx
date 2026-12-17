@@ -83,24 +83,24 @@ function App() {
   return (
     <div className=" min-h-screen max-w-5xl mx-auto px-4">
       <Header
-        title="Dogs!"
+        title={<>Top <span className=" underline decoration-wavy decoration-[#FFD100] decoration-4 underline-offset-15">Dogs</span></>}
         favCount={favouriteCount} >
 
         <div>
           {showClock && <Clock />}
-          <Button onClick={() => setShowClock(!showClock)}>
+          <Button size="sm" onClick={() => setShowClock(!showClock)}>
             {showClock ? "Hide" : "Show"}
           </Button>
         </div>
 
-      </Header>
+      </Header >
 
 
       <div className="flex flex-wrap justify-around items-center p-6">
 
         <DogForm onAddDog={addDog} />
 
-        <Button onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</Button>
+        <Button variant="burst" size="lg" onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</Button>
         {error && <p>{error}</p>}
       </div>
 
@@ -118,7 +118,7 @@ function App() {
       </div>
       <BreedPicker />
       <Footer />
-    </div>
+    </div >
   )
 }
 

@@ -8,9 +8,9 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
 
 
   return (
-    <Card className={` ${isFavourite ? "border-yellow-400" : "border-gray-200"}`}>
-      < h2 className="text-xl font-bold text-gray-800 text-center mb-3"> {breed}</h2 >
-      <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />
+    <Card className={` ${isFavourite ? "border-yellow-400" : "border-[#D6D6D6]"}`}>
+      < h2 className="text-xl font-bold text-[#333533] text-center mb-3"> {breed}</h2 >
+      {image && <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />}
 
       <div className="flex flex-wrap justify-between gap-2 items-center mt-4">
         <Button onClick={() => setLikes(likes + 1)}>

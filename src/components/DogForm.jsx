@@ -16,12 +16,14 @@ function DogForm({ onAddDog }) {
   return (
     <form className="flex flex-col gap-3 w-full max-w-sm p-4 " onSubmit={handleSubmit}>
       <Input
+        required
         type="text"
         value={breed}
         placeholder="Breed"
         onChange={(e) => setBreed(e.target.value)} />
 
       <Input
+        required
         type="url"
         value={image}
         placeholder="Image URL"
