@@ -5,7 +5,8 @@ import DogForm from "./components/DogForm.jsx"
 import Clock from "./components/Clock.jsx"
 import BreedPicker from "./components/BreedPicker.jsx"
 import Button from "./components/Button.jsx"
-
+import { Routes, Route, Link } from "react-router"
+import About from "./pages/About.jsx"
 
 import { useState } from "react"
 import { useEffect } from "react"
@@ -64,6 +65,15 @@ function App() {
     setDogs(dogs.map(dog => dog.id === id ? { ...dog, isFavourite: !dog.isFavourite } : dog))
   }
 
+
+  function addLike(id) {
+    setDogs(dogs.map(dog => dog.id === id ? { ...dog, likes: (dog.likes ?? 0) + 1 } : dog))
+  }
+
+  function resetDog(id) {
+    setDogs(dogs.map(dog => dog.id === id ? { ...dog, likes: 0, isFavourite: false } : dog))
+  }
+
   const favouriteCount = dogs.filter(dog => dog.isFavourite).length
 
   useEffect(() => {
@@ -92,28 +102,38 @@ function App() {
 
       </Header >
 
+      <nav className="flex justify-center gap-6 py-3 font-semibold text-slate-700">
+        <Link to="/">Gallery</Link>
+        <Link to="/about">About</Link>
+      </nav>
 
-      <div className="flex flex-wrap justify-around items-center p-6">
+      <Routes>
+        <Route path="/" element={<>
+          <div className="flex flex-wrap justify-around items-center p-6">
+            <DogForm onAddDog={addDog} />
+            <Button variant="burst" size="lg" onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</Button>
+            {error && <p>{error}</p>}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" >
+            {dogs.map(dog => (
+              <DogCard
+                key={dog.id}
+                breed={dog.breed}
+                image={dog.image}
+                isFavourite={dog.isFavourite}
+                onToggleFavourite={() => toggleFavourite(dog.id)}
+                onRemoveDog={() => removeDog(dog.id)}
+                onLike={() => addLike(dog.id)}
+                likesCount={dog.likes}
+                onReset={() => resetDog(dog.id)}
+              />
+            ))}
+          </div>
+          <BreedPicker />
+        </>} />
+        <Route path="/about" element={<About />} />
+      </Routes>
 
-        <DogForm onAddDog={addDog} />
-
-        <Button variant="burst" size="lg" onClick={addRandomDog} disabled={loading}>{loading ? "Loading" : "Add a random dog"}</Button>
-        {error && <p>{error}</p>}
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" >
-        {dogs.map(dog => (
-          <DogCard
-            key={dog.id}
-            breed={dog.breed}
-            image={dog.image}
-            isFavourite={dog.isFavourite}
-            onToggleFavourite={() => toggleFavourite(dog.id)}
-            onRemoveDog={() => removeDog(dog.id)}
-          />
-        ))}
-      </div>
-      <BreedPicker />
       <Footer />
     </div >
   )

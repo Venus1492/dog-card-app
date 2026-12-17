@@ -3,8 +3,8 @@ import Button from "./Button.jsx"
 import Card from "./Card.jsx"
 
 
-function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) {
-  const [likes, setLikes] = useState(0)
+function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog, onLike, onReset, likesCount }) {
+
 
 
   return (
@@ -13,16 +13,13 @@ function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog }) 
       {image && <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />}
 
       <div className="flex flex-wrap justify-between gap-2 items-center mt-4">
-        <Button onClick={() => setLikes(likes + 1)}>
-          ❤️ {likes}
+        <Button onClick={onLike}>
+          ❤️ {likesCount}
         </Button>
         <Button onClick={onToggleFavourite}>
           {isFavourite ? "★ Favourited" : "☆ Favourite"}
         </Button>
-        <Button variant="neutral" onClick={() => {
-          setLikes(0)
-          if (isFavourite) onToggleFavourite()
-        }}>
+        <Button variant="neutral" onClick={onReset}>
           Reset
         </Button>
         <Button variant="danger" className="w-full" onClick={onRemoveDog}>
