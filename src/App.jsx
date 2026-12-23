@@ -8,6 +8,7 @@ import Button from "./components/Button.jsx"
 import { Routes, Route, Link } from "react-router"
 import About from "./pages/About.jsx"
 import DogsPage from "./pages/DogsPage.jsx"
+import NotFound from "./pages/NotFound.jsx"
 
 import { useState } from "react"
 import { useEffect } from "react"
@@ -135,6 +136,7 @@ function App() {
         </>} />
         <Route path="/about" element={<About />} />
         <Route path="/dogs/:id" element={<DogsPage dogs={dogs} />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
