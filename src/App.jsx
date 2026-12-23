@@ -7,6 +7,7 @@ import BreedPicker from "./components/BreedPicker.jsx"
 import Button from "./components/Button.jsx"
 import { Routes, Route, Link } from "react-router"
 import About from "./pages/About.jsx"
+import DogsPage from "./pages/DogsPage.jsx"
 
 import { useState } from "react"
 import { useEffect } from "react"
@@ -126,12 +127,14 @@ function App() {
                 onLike={() => addLike(dog.id)}
                 likesCount={dog.likes}
                 onReset={() => resetDog(dog.id)}
+                id={dog.id}
               />
             ))}
           </div>
           <BreedPicker />
         </>} />
         <Route path="/about" element={<About />} />
+        <Route path="/dogs/:id" element={<DogsPage dogs={dogs} />} />
       </Routes>
 
       <Footer />

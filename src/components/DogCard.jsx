@@ -1,16 +1,21 @@
 import { useState } from "react"
 import Button from "./Button.jsx"
 import Card from "./Card.jsx"
+import { Link } from "react-router"
 
 
-function DogCard({ breed, image, onToggleFavourite, isFavourite, onRemoveDog, onLike, onReset, likesCount }) {
+function DogCard({ id, breed, image, onToggleFavourite, isFavourite, onRemoveDog, onLike, onReset, likesCount }) {
 
 
 
   return (
     <Card className={` ${isFavourite ? "border-yellow-400" : "border-[#D6D6D6]"}`}>
       < h2 className="text-xl font-bold text-[#333533] text-center mb-3"> {breed}</h2 >
-      {image && <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />}
+
+      <Link to={`/dogs/${id}`}>
+        {image && <img src={image} alt={breed} className="w-full h-68 object-cover rounded-md" />}
+      </Link>
+
 
       <div className="flex flex-wrap justify-between gap-2 items-center mt-4">
         <Button onClick={onLike}>
